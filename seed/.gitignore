@@ -1,0 +1,3 @@
+.env
+*.pem
+.agents/hooks.log

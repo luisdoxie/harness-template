@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": ["Read", "Grep", "Glob", "Bash(ls:*)", "Bash(git status:*)", "Bash(git diff:*)", "Bash(git log:*)"],
+    "ask":   ["Bash(npm install:*)", "Bash(pip install:*)", "Bash(git push:*)", "Bash(docker:*)"],
+    "deny":  ["Read(./**/.env)", "Read(./**/*.pem)", "Bash(rm -rf:*)", "Bash(git reset --hard:*)", "Bash(git push --force:*)"]
+  },
+  "hooks": {
+    "SessionStart": [{ "hooks": [{ "type": "command", "command": "sh \"$CLAUDE_PROJECT_DIR/.agents/hooks/session-start.sh\"" }] }],
+    "PreToolUse":   [{ "matcher": "*", "hooks": [{ "type": "command", "command": "sh \"$CLAUDE_PROJECT_DIR/.agents/hooks/pre-tool-use.sh\"" }] }],
+    "PostToolUse":  [{ "matcher": "*", "hooks": [{ "type": "command", "command": "sh \"$CLAUDE_PROJECT_DIR/.agents/hooks/post-tool-use.sh\"" }] }],
+    "Stop":         [{ "hooks": [{ "type": "command", "command": "sh \"$CLAUDE_PROJECT_DIR/.agents/hooks/stop.sh\"" }] }]
+  }
+}
